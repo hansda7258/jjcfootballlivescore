@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JJC Durgapur Football Championship 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #00e676;
+    --gold: #ffd600;
+    --red: #ff1744;
+    --dark: #050a0e;
+    --dark2: #0a1520;
+    --dark3: #0f1f30;
+    --card: #0d1b2a;
+    --border: rgba(0,230,118,0.2);
+    --text: #e0f7fa;
+    --muted: #607d8b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(0,230,118,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 90%, rgba(255,214,0,0.05) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(0,230,118,0.02) 60px, rgba(0,230,118,0.02) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(0,230,118,0.02) 60px, rgba(0,230,118,0.02) 61px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+
+  /* ========== TOP AD BANNER ========== */
+  .ad-banner {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+    text-align: center;
+    overflow: hidden;
+  }
+  .ad-banner .ad-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .ad-banner .ad-placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 728px;
+    max-width: 100%;
+    height: 90px;
+    background: linear-gradient(135deg, #0d1b2a, #1a2f46);
+    border: 1px dashed rgba(0,230,118,0.3);
+    border-radius: 4px;
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+  /* REPLACE .ad-placeholder content with your actual ad code */
+
+  /* ========== HEADER ========== */
+  header {
+    padding: 30px 0 20px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .logo-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--green), #00bcd4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    box-shadow: 0 0 30px rgba(0,230,118,0.4);
+    flex-shrink: 0;
+  }
+  .tournament-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(20px, 4vw, 36px);
+    line-height: 1.1;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #fff 0%, var(--green) 60%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .tournament-sub {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .live-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,23,68,0.15);
+    border: 1px solid rgba(255,23,68,0.5);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    color: var(--red);
+    letter-spacing: 2px;
+  }
+  .live-dot {
+    width: 8px; height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    animation: blink 1.2s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  /* ========== NAV ========== */
+  nav {
+    display: flex;
+    gap: 4px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    padding: 9px 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--green);
+    color: var(--dark);
+    border-color: var(--green);
+  }
+  .admin-btn {
+    margin-left: auto;
+    border-color: rgba(255,214,0,0.4);
+    color: var(--gold);
+  }
+  .admin-btn:hover {
+    background: var(--gold);
+    color: var(--dark);
+    border-color: var(--gold);
+  }
+
+  /* ========== MAIN CONTENT ========== */
+  main { padding: 30px 0; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ========== SECTION: LIVE ========== */
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--green);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  /* Live Match Card */
+  .live-match-card {
+    background: linear-gradient(135deg, var(--card), var(--dark3));
+    border: 1px solid rgba(0,230,118,0.3);
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .live-match-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green), var(--gold), var(--green));
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+  @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+  .match-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .match-round {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(255,214,0,0.1);
+    padding: 4px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,214,0,0.3);
+  }
+  .match-time {
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .scoreboard {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+  .team { text-align: center; }
+  .team-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(22px, 4vw, 36px);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .team-badge {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #1a2f46, #0d1b2a);
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 12px;
+  }
+  .score-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .scores {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .score {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(48px, 8vw, 80px);
+    font-weight: 900;
+    line-height: 1;
+  }
+  .score.home { color: var(--green); }
+  .score.away { color: var(--gold); }
+  .score-divider {
+    font-family: 'Orbitron', monospace;
+    font-size: 36px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .match-status {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 5px 16px;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+  .status-live { background: rgba(255,23,68,0.2); color: var(--red); border: 1px solid rgba(255,23,68,0.4); }
+  .status-upcoming { background: rgba(0,188,212,0.15); color: #00bcd4; border: 1px solid rgba(0,188,212,0.3); }
+  .status-ht { background: rgba(255,214,0,0.15); color: var(--gold); border: 1px solid rgba(255,214,0,0.3); }
+
+  /* No live matches */
+  .no-live {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+  .no-live .icon { font-size: 48px; margin-bottom: 16px; opacity: 0.4; }
+
+  /* ========== UPCOMING GRID ========== */
+  .matches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+  .match-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    transition: transform 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .match-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0,230,118,0.5);
+  }
+  .match-card .match-meta { margin-bottom: 16px; }
+  .match-teams {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .team-sm { text-align: center; flex: 1; }
+  .team-sm .badge-sm {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, #1a2f46, #0d1b2a);
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    margin: 0 auto 8px;
+  }
+  .team-sm .name-sm {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+  .vs-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .vs-text {
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .score-sm {
+    font-family: 'Orbitron', monospace;
+    font-size: 26px;
+    font-weight: 700;
+    display: flex;
+    gap: 8px;
+  }
+  .score-sm .sh { color: var(--green); }
+  .score-sm .sa { color: var(--gold); }
+  .score-sm .dash { color: var(--muted); }
+
+  /* Winner tag */
+  .winner-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    background: rgba(255,214,0,0.1);
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,214,0,0.3);
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ========== STANDINGS ========== */
+  .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    background: linear-gradient(135deg, var(--dark3), var(--dark2));
+    padding: 14px 16px;
+    text-align: left;
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--green);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  tbody tr {
+    border-top: 1px solid var(--border);
+    background: var(--card);
+    transition: background 0.2s;
+  }
+  tbody tr:hover { background: var(--dark3); }
+  tbody td {
+    padding: 14px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .rank-cell {
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    width: 50px;
+  }
+  .rank-1 { color: var(--gold) !important; }
+  .rank-2 { color: #90a4ae !important; }
+  .rank-3 { color: #8d6e63 !important; }
+  .team-name-cell { display: flex; align-items: center; gap: 10px; }
+  .pts-cell {
+    font-family: 'Orbitron', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--green);
+  }
+  .w-cell { color: #69f0ae; }
+  .d-cell { color: var(--muted); }
+  .l-cell { color: #ef5350; }
+
+  /* ========== AD SIDEBAR + LAYOUT ========== */
+  .main-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .main-layout { grid-template-columns: 1fr; }
+    .sidebar { order: -1; }
+  }
+  .sidebar { display: flex; flex-direction: column; gap: 20px; }
+  .ad-side {
+    background: linear-gradient(135deg, var(--card), var(--dark3));
+    border: 1px dashed rgba(0,230,118,0.25);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+  .ad-side .ad-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .ad-side .ad-box {
+    width: 100%;
+    height: 250px;
+    background: linear-gradient(135deg, #0d1b2a, #1a2f46);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 13px;
+    border: 1px solid var(--border);
+  }
+  /* For 300x600 */
+  .ad-side .ad-box.tall { height: 600px; }
+
+  /* Sponsor card */
+  .sponsor-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .sponsor-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .sponsor-slot {
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(135deg, var(--dark3), var(--dark2));
+    border: 1px dashed rgba(255,214,0,0.2);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  /* ========== ADMIN PANEL ========== */
+  .admin-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .admin-overlay.open { display: flex; }
+  .admin-modal {
+    background: var(--dark2);
+    border: 1px solid rgba(0,230,118,0.4);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 32px;
+    position: relative;
+  }
+  .admin-modal h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--green);
+  }
+  .form-group select option { background: var(--dark2); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .btn { 
+    padding: 13px 28px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-green { background: var(--green); color: var(--dark); }
+  .btn-green:hover { background: #69f0ae; }
+  .btn-gold { background: var(--gold); color: var(--dark); }
+  .btn-gold:hover { background: #ffe033; }
+  .btn-red { background: var(--red); color: #fff; }
+  .btn-red:hover { background: #ff4569; }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--green); color: var(--green); }
+
+  .close-btn {
+    position: absolute;
+    top: 16px; right: 20px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .close-btn:hover { color: var(--red); }
+
+  .admin-login {
+    background: var(--dark2);
+    border: 1px solid rgba(255,214,0,0.4);
+    border-radius: 16px;
+    padding: 40px;
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+  }
+  .admin-login h2 { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 3px; color: var(--gold); margin-bottom: 8px; }
+  .admin-login p { font-size: 13px; color: var(--muted); margin-bottom: 28px; letter-spacing: 1px; }
+
+  .section-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .stab {
+    padding: 7px 18px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .stab.active, .stab:hover { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+
+  .admin-section { display: none; }
+  .admin-section.active { display: block; }
+
+  .match-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--dark3);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .match-list-item .info { font-size: 14px; flex: 1; }
+  .match-list-item .info strong { color: var(--text); font-size: 15px; }
+  .match-list-item .info small { color: var(--muted); font-size: 12px; display: block; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 30px; right: 30px;
+    background: var(--green);
+    color: var(--dark);
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    z-index: 9999;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* Footer Ad */
+  .footer-ad {
+    background: linear-gradient(135deg, #0a1520, var(--dark2));
+    border-top: 1px solid var(--border);
+    padding: 20px 0;
+    text-align: center;
+    margin-top: 40px;
+  }
+  .footer-ad .ad-label { font-size: 10px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+  .footer-ad .ad-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 970px;
+    max-width: 100%;
+    height: 90px;
+    background: var(--card);
+    border: 1px dashed rgba(0,230,118,0.2);
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 1px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Ticker */
+  .ticker-bar {
+    background: linear-gradient(90deg, #0a1520, var(--dark3));
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .ticker-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    background: var(--green);
+    color: var(--dark);
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    z-index: 2;
+  }
+  .ticker-content {
+    display: flex;
+    gap: 60px;
+    padding-left: 120px;
+    animation: ticker 20s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+  .ticker-item { font-size: 13px; color: var(--text); letter-spacing: 0.5px; }
+  .ticker-item span { color: var(--gold); margin: 0 8px; }
+
+  @media (max-width: 600px) {
+    .scoreboard { grid-template-columns: 1fr; gap: 12px; }
+    .score-box { flex-direction: row; justify-content: center; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* Pulse animation for live card */
+  .live-match-card { animation: pulse-border 3s ease infinite; }
+  @keyframes pulse-border {
+    0%,100%{box-shadow:0 0 0 0 rgba(0,230,118,0.0)}
+    50%{box-shadow:0 0 20px 2px rgba(0,230,118,0.15)}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP AD BANNER -->
+<div class="ad-banner">
+  <div class="ad-label">Advertisement</div>
+  <!-- 728x90 Leaderboard Ad - Replace content below with your ad code -->
+  <div class="ad-placeholder">
+    ★ YOUR AD HERE — 728×90 LEADERBOARD BANNER ★
+    <!-- INSERT AD CODE HERE e.g. Google AdSense, custom banner, etc. -->
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <div class="logo-area">
+        <div class="logo-icon">⚽</div>
+        <div>
+          <div class="tournament-name">JJC Durgapur Football Championship 2026</div>
+          <div class="tournament-sub">Official Scoreboard &amp; Match Center</div>
+        </div>
+      </div>
+      <div class="live-badge">
+        <div class="live-dot"></div>
+        LIVE
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-label">LATEST</div>
+  <div class="ticker-content" id="tickerContent">
+    <!-- Populated by JS -->
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="container">
+  <nav>
+    <button class="nav-btn active" onclick="showSection('live', this)">🔴 Live</button>
+    <button class="nav-btn" onclick="showSection('upcoming', this)">📅 Upcoming</button>
+    <button class="nav-btn" onclick="showSection('results', this)">🏆 Results</button>
+    <button class="nav-btn" onclick="showSection('standings', this)">📊 Standings</button>
+    <button class="nav-btn admin-btn" onclick="openAdmin()">⚙ Admin</button>
+  </nav>
+</div>
+
+<!-- MAIN -->
+<main>
+  <div class="container">
+    <div class="main-layout">
+      <div class="content-area">
+
+        <!-- LIVE SECTION -->
+        <div class="section active" id="section-live">
+          <div class="section-title">Live Matches</div>
+          <div id="liveMatchContainer">
+            <div class="no-live">
+              <div class="icon">⚽</div>
+              No matches currently live. Check back soon!
+            </div>
+          </div>
+        </div>
+
+        <!-- UPCOMING SECTION -->
+        <div class="section" id="section-upcoming">
+          <div class="section-title">Upcoming Fixtures</div>
+          <div class="matches-grid" id="upcomingGrid"></div>
+        </div>
+
+        <!-- RESULTS SECTION -->
+        <div class="section" id="section-results">
+          <div class="section-title">Match Results</div>
+          <div class="matches-grid" id="resultsGrid"></div>
+        </div>
+
+        <!-- STANDINGS SECTION -->
+        <div class="section" id="section-standings">
+          <div class="section-title">Points Table</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="text-align:center">#</th>
+                  <th>Team</th>
+                  <th>P</th>
+                  <th>W</th>
+                  <th>D</th>
+                  <th>L</th>
+                  <th>GF</th>
+                  <th>GA</th>
+                  <th>GD</th>
+                  <th>PTS</th>
+                </tr>
+              </thead>
+              <tbody id="standingsBody"></tbody>
+            </table>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin-top:12px;letter-spacing:1px;">P=Played &nbsp; W=Won &nbsp; D=Draw &nbsp; L=Lost &nbsp; GF=Goals For &nbsp; GA=Goals Against &nbsp; GD=Goal Diff &nbsp; PTS=Points</p>
+        </div>
+
+      </div><!-- /content-area -->
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <!-- Sidebar Ad 300x250 -->
+        <div class="ad-side">
+          <div class="ad-label">Advertisement</div>
+          <div class="ad-box">
+            300×250 AD<br><span style="font-size:11px">Insert your ad code here</span>
+            <!-- INSERT 300x250 AD CODE HERE -->
+          </div>
+        </div>
+
+        <!-- Sponsor Slots -->
+        <div class="sponsor-card">
+          <div class="sponsor-title">🏅 Tournament Sponsors</div>
+          <div class="sponsor-slot">TITLE SPONSOR LOGO<br><span style="font-size:11px">Replace with image/logo</span></div>
+          <div class="sponsor-slot">CO-SPONSOR 2<br><span style="font-size:11px">Replace with image/logo</span></div>
+          <div class="sponsor-slot">ASSOCIATE SPONSOR<br><span style="font-size:11px">Replace with image/logo</span></div>
+        </div>
+
+        <!-- Sidebar Ad 300x600 -->
+        <div class="ad-side">
+          <div class="ad-label">Advertisement</div>
+          <div class="ad-box tall">
+            300×600 AD<br><span style="font-size:11px">Insert your ad code here</span>
+            <!-- INSERT 300x600 AD CODE HERE -->
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER AD -->
+<div class="footer-ad">
+  <div class="ad-label">Advertisement</div>
+  <div class="ad-slot">
+    970×90 FOOTER BANNER — INSERT AD CODE HERE
+    <!-- INSERT FOOTER AD CODE HERE -->
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 JJC Durgapur Football Championship &nbsp;|&nbsp; Powered by Official Scoreboard System</p>
+</footer>
+
+<!-- ADMIN OVERLAY -->
+<div class="admin-overlay" id="adminOverlay">
+  <!-- Login Panel -->
+  <div class="admin-login" id="adminLogin">
+    <h2>⚙ Admin Login</h2>
+    <p>AUTHORIZED PERSONNEL ONLY</p>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="adminPass" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div style="display:flex;gap:10px;margin-top:8px;">
+      <button class="btn btn-gold" onclick="doLogin()" style="flex:1">Login</button>
+      <button class="btn btn-ghost" onclick="closeAdmin()">Cancel</button>
+    </div>
+    <p style="font-size:11px;color:var(--muted);margin-top:16px;">Default password: <code style="color:var(--gold)">admin123</code><br>Change it in the JS code.</p>
+  </div>
+
+  <!-- Admin Panel -->
+  <div class="admin-modal" id="adminPanel" style="display:none">
+    <button class="close-btn" onclick="closeAdmin()">✕</button>
+    <h2>⚙ Match Manager</h2>
+
+    <div class="section-tabs">
+      <button class="stab active" onclick="showAdminTab('addMatch', this)">+ Add Match</button>
+      <button class="stab" onclick="showAdminTab('updateScore', this)">Update Score</button>
+      <button class="stab" onclick="showAdminTab('manageTeams', this)">Teams</button>
+    </div>
+
+    <!-- Add Match -->
+    <div class="admin-section active" id="atab-addMatch">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Home Team</label>
+          <input type="text" id="homeTeam" placeholder="Team A name">
+        </div>
+        <div class="form-group">
+          <label>Away Team</label>
+          <input type="text" id="awayTeam" placeholder="Team B name">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="matchDate">
+        </div>
+        <div class="form-group">
+          <label>Time</label>
+          <input type="time" id="matchTime">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Round / Stage</label>
+          <input type="text" id="matchRound" placeholder="e.g. Quarter Final">
+        </div>
+        <div class="form-group">
+          <label>Venue</label>
+          <input type="text" id="matchVenue" placeholder="e.g. JJC Ground">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select id="matchStatus">
+          <option value="upcoming">Upcoming</option>
+          <option value="live">Live</option>
+          <option value="ht">Half Time</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+      <div id="scoreFields" style="display:none;">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Home Score</label>
+            <input type="number" id="homeScore" value="0" min="0">
+          </div>
+          <div class="form-group">
+            <label>Away Score</label>
+            <input type="number" id="awayScore" value="0" min="0">
+          </div>
+        </div>
+        <div class="form-group" id="minuteField">
+          <label>Match Minute</label>
+          <input type="number" id="matchMinute" placeholder="e.g. 67" min="1" max="120">
+        </div>
+      </div>
+      <button class="btn btn-green" onclick="addMatch()">Add Match</button>
+    </div>
+
+    <!-- Update Score -->
+    <div class="admin-section" id="atab-updateScore">
+      <div class="form-group">
+        <label>Select Match</label>
+        <select id="selectMatch">
+          <option value="">-- Choose Match --</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Home Score</label>
+          <input type="number" id="updHomeScore" value="0" min="0">
+        </div>
+        <div class="form-group">
+          <label>Away Score</label>
+          <input type="number" id="updAwayScore" value="0" min="0">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Match Status</label>
+        <select id="updStatus">
+          <option value="live">🔴 Live</option>
+          <option value="ht">🟡 Half Time</option>
+          <option value="upcoming">⚪ Upcoming</option>
+          <option value="completed">✅ Completed</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Match Minute</label>
+        <input type="number" id="updMinute" placeholder="e.g. 45" min="1" max="120">
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-gold" onclick="updateScore()">Update</button>
+        <button class="btn btn-red" onclick="deleteMatch()">Delete Match</button>
+      </div>
+    </div>
+
+    <!-- Manage Teams -->
+    <div class="admin-section" id="atab-manageTeams">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Team Name</label>
+          <input type="text" id="newTeamName" placeholder="Team name">
+        </div>
+        <div class="form-group">
+          <label>Team Emoji / Icon</label>
+          <input type="text" id="newTeamEmoji" placeholder="e.g. 🦁 or 🔵">
+        </div>
+      </div>
+      <button class="btn btn-green" onclick="addTeam()">Add Team</button>
+      <div style="margin-top:20px;" id="teamListAdmin"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+//  CONFIGURATION — EDIT THESE VALUES
+// ============================================================
+const ADMIN_PASSWORD = 'admin123'; // ← CHANGE THIS PASSWORD
+
+// Pre-configured teams (add more as needed)
+let teams = [
+  { id: 't1', name: 'Red Lions FC', emoji: '🦁' },
+  { id: 't2', name: 'Blue Sharks', emoji: '🦈' },
+  { id: 't3', name: 'Golden Eagles', emoji: '🦅' },
+  { id: 't4', name: 'Steel Tigers', emoji: '🐯' },
+  { id: 't5', name: 'Black Panthers', emoji: '🐆' },
+  { id: 't6', name: 'Green Vipers', emoji: '🐍' },
+  // ← ADD MORE TEAMS HERE
+];
+
+// Pre-loaded matches (can be empty, admin adds via panel)
+let matches = [
+  // Example structure:
+  // { id:'m1', home:'Red Lions FC', homeEmoji:'🦁', away:'Blue Sharks', awayEmoji:'🦈',
+  //   homeScore:2, awayScore:1, date:'2026-03-15', time:'15:00',
+  //   round:'Quarter Final', venue:'JJC Ground', status:'completed', minute:90 }
+  {
+    id: 'm1',
+    home: 'Red Lions FC', homeEmoji: '🦁',
+    away: 'Blue Sharks', awayEmoji: '🦈',
+    homeScore: 2, awayScore: 1,
+    date: '2026-03-10', time: '15:00',
+    round: 'Group Stage', venue: 'JJC Ground',
+    status: 'completed', minute: 90
+  },
+  {
+    id: 'm2',
+    home: 'Golden Eagles', homeEmoji: '🦅',
+    away: 'Steel Tigers', awayEmoji: '🐯',
+    homeScore: 1, awayScore: 1,
+    date: '2026-03-12', time: '16:00',
+    round: 'Group Stage', venue: 'JJC Ground',
+    status: 'completed', minute: 90
+  },
+  {
+    id: 'm3',
+    home: 'Black Panthers', homeEmoji: '🐆',
+    away: 'Green Vipers', awayEmoji: '🐍',
+    homeScore: 0, awayScore: 0,
+    date: '2026-03-20', time: '14:00',
+    round: 'Semi Final', venue: 'JJC Ground',
+    status: 'upcoming', minute: null
+  },
+  {
+    id: 'm4',
+    home: 'Red Lions FC', homeEmoji: '🦁',
+    away: 'Golden Eagles', awayEmoji: '🦅',
+    homeScore: 0, awayScore: 0,
+    date: '2026-03-22', time: '16:00',
+    round: 'Semi Final', venue: 'JJC Ground',
+    status: 'upcoming', minute: null
+  },
+];
+// ============================================================
+
+let adminLoggedIn = false;
+let idCounter = 100;
+
+function uid() { return 'm' + (++idCounter) + Date.now(); }
+function tidUid() { return 't' + (++idCounter); }
+
+// ===== NAV =====
+function showSection(name, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  btn.classList.add('active');
+  renderAll();
+}
+
+// ===== RENDER =====
+function renderAll() {
+  renderLive();
+  renderUpcoming();
+  renderResults();
+  renderStandings();
+  renderTicker();
+  populateMatchSelect();
+  renderTeamList();
+}
+
+function getWinner(m) {
+  if (m.status !== 'completed') return null;
+  if (m.homeScore > m.awayScore) return m.home;
+  if (m.awayScore > m.homeScore) return m.away;
+  return 'Draw';
+}
+
+function statusBadge(m) {
+  if (m.status === 'live') return `<span class="match-status status-live">● LIVE ${m.minute ? m.minute+"'" : ''}</span>`;
+  if (m.status === 'ht') return `<span class="match-status status-ht">HALF TIME</span>`;
+  if (m.status === 'upcoming') return `<span class="match-status status-upcoming">UPCOMING</span>`;
+  return `<span class="match-status" style="background:rgba(100,200,100,0.15);color:#69f0ae;border:1px solid rgba(100,200,100,0.3)">FINAL</span>`;
+}
+
+function renderLive() {
+  const live = matches.filter(m => m.status === 'live' || m.status === 'ht');
+  const c = document.getElementById('liveMatchContainer');
+  if (!live.length) {
+    c.innerHTML = `<div class="no-live"><div class="icon">⚽</div>No matches currently live. Check the Upcoming tab!</div>`;
+    return;
+  }
+  c.innerHTML = live.map(m => `
+    <div class="live-match-card">
+      <div class="match-meta">
+        <span class="match-round">${m.round || 'Match'}</span>
+        ${statusBadge(m)}
+        <span class="match-time">${m.date} &nbsp; ${m.time}</span>
+      </div>
+      <div class="scoreboard">
+        <div class="team">
+          <div class="team-badge">${m.homeEmoji || '⚽'}</div>
+          <div class="team-name">${m.home}</div>
+          <div style="font-size:12px;color:var(--muted);letter-spacing:1px">HOME</div>
+        </div>
+        <div class="score-box">
+          <div class="scores">
+            <div class="score home">${m.homeScore}</div>
+            <div class="score-divider">:</div>
+            <div class="score away">${m.awayScore}</div>
+          </div>
+          ${m.venue ? `<div style="font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:1px">📍 ${m.venue}</div>` : ''}
+        </div>
+        <div class="team">
+          <div class="team-badge">${m.awayEmoji || '⚽'}</div>
+          <div class="team-name">${m.away}</div>
+          <div style="font-size:12px;color:var(--muted);letter-spacing:1px">AWAY</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function matchCardHTML(m) {
+  const w = getWinner(m);
+  return `
+    <div class="match-card">
+      <div class="match-meta">
+        <span class="match-round">${m.round || 'Match'}</span>
+        ${statusBadge(m)}
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:14px;letter-spacing:0.5px">${m.date} &nbsp; ${m.time}${m.venue ? ' &nbsp;|&nbsp; 📍'+m.venue : ''}</div>
+      <div class="match-teams">
+        <div class="team-sm">
+          <div class="badge-sm">${m.homeEmoji || '⚽'}</div>
+          <div class="name-sm">${m.home}</div>
+        </div>
+        <div class="vs-box">
+          ${m.status !== 'upcoming' ? 
+            `<div class="score-sm"><span class="sh">${m.homeScore}</span><span class="dash">–</span><span class="sa">${m.awayScore}</span></div>` :
+            `<div class="vs-text">VS</div>`}
+        </div>
+        <div class="team-sm">
+          <div class="badge-sm">${m.awayEmoji || '⚽'}</div>
+          <div class="name-sm">${m.away}</div>
+        </div>
+      </div>
+      ${w ? `<div class="winner-tag">🏆 ${w === 'Draw' ? 'Match Drawn' : 'Winner: ' + w}</div>` : ''}
+    </div>`;
+}
+
+function renderUpcoming() {
+  const up = matches.filter(m => m.status === 'upcoming');
+  const g = document.getElementById('upcomingGrid');
+  g.innerHTML = up.length ? up.map(matchCardHTML).join('') : `<div class="no-live" style="grid-column:1/-1"><div class="icon">📅</div>No upcoming fixtures scheduled yet.</div>`;
+}
+
+function renderResults() {
+  const done = matches.filter(m => m.status === 'completed').sort((a,b) => b.date.localeCompare(a.date));
+  const g = document.getElementById('resultsGrid');
+  g.innerHTML = done.length ? done.map(matchCardHTML).join('') : `<div class="no-live" style="grid-column:1/-1"><div class="icon">🏆</div>No completed matches yet.</div>`;
+}
+
+function renderStandings() {
+  const stats = {};
+  teams.forEach(t => {
+    stats[t.name] = { emoji: t.emoji, p:0, w:0, d:0, l:0, gf:0, ga:0, pts:0 };
+  });
+  matches.filter(m => m.status === 'completed').forEach(m => {
+    [m.home, m.away].forEach(n => { if (!stats[n]) stats[n] = {emoji:'⚽',p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}; });
+    stats[m.home].p++; stats[m.away].p++;
+    stats[m.home].gf += m.homeScore; stats[m.home].ga += m.awayScore;
+    stats[m.away].gf += m.awayScore; stats[m.away].ga += m.homeScore;
+    if (m.homeScore > m.awayScore) { stats[m.home].w++; stats[m.home].pts+=3; stats[m.away].l++; }
+    else if (m.awayScore > m.homeScore) { stats[m.away].w++; stats[m.away].pts+=3; stats[m.home].l++; }
+    else { stats[m.home].d++; stats[m.home].pts++; stats[m.away].d++; stats[m.away].pts++; }
+  });
+  const rows = Object.entries(stats)
+    .map(([name,s]) => ({name,...s,gd:s.gf-s.ga}))
+    .sort((a,b) => b.pts-a.pts || b.gd-a.gd || b.gf-a.gf);
+  const body = document.getElementById('standingsBody');
+  body.innerHTML = rows.map((r,i) => `
+    <tr>
+      <td class="rank-cell rank-${i+1}">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</td>
+      <td><div class="team-name-cell"><span>${r.emoji}</span><span>${r.name}</span></div></td>
+      <td>${r.p}</td>
+      <td class="w-cell">${r.w}</td>
+      <td class="d-cell">${r.d}</td>
+      <td class="l-cell">${r.l}</td>
+      <td>${r.gf}</td>
+      <td>${r.ga}</td>
+      <td style="color:${r.gd>0?'var(--green)':r.gd<0?'var(--red)':'var(--muted)'}">${r.gd>0?'+':''}${r.gd}</td>
+      <td class="pts-cell">${r.pts}</td>
+    </tr>`).join('');
+}
+
+function renderTicker() {
+  const done = matches.filter(m => m.status === 'completed');
+  const live = matches.filter(m => m.status === 'live' || m.status === 'ht');
+  const items = [
+    ...live.map(m => `<span class="ticker-item">🔴 LIVE: ${m.home} <span>${m.homeScore}–${m.awayScore}</span> ${m.away} (${m.minute?m.minute+"'":m.status.toUpperCase()})</span>`),
+    ...done.map(m => `<span class="ticker-item">✅ RESULT: ${m.home} <span>${m.homeScore}–${m.awayScore}</span> ${m.away} | ${getWinner(m) === 'Draw' ? 'Draw' : '🏆 '+getWinner(m)}</span>`),
+  ];
+  if (!items.length) items.push(`<span class="ticker-item">Welcome to JJC Durgapur Football Championship 2026!</span>`);
+  const doubled = [...items, ...items];
+  document.getElementById('tickerContent').innerHTML = doubled.join('');
+}
+
+// ===== ADMIN =====
+document.getElementById('matchStatus').addEventListener('change', function() {
+  const sf = document.getElementById('scoreFields');
+  const mf = document.getElementById('minuteField');
+  sf.style.display = this.value !== 'upcoming' ? 'block' : 'none';
+  mf.style.display = (this.value === 'live' || this.value === 'ht') ? 'block' : 'none';
+});
+
+function openAdmin() { document.getElementById('adminOverlay').classList.add('open'); }
+function closeAdmin() { document.getElementById('adminOverlay').classList.remove('open'); }
+
+function doLogin() {
+  const p = document.getElementById('adminPass').value;
+  if (p === ADMIN_PASSWORD) {
+    adminLoggedIn = true;
+    document.getElementById('adminLogin').style.display = 'none';
+    document.getElementById('adminPanel').style.display = 'block';
+    renderAll();
+    toast('Logged in as Admin ✓');
+  } else {
+    document.getElementById('adminPass').style.borderColor = 'var(--red)';
+    toast('Wrong password!');
+  }
+}
+
+function showAdminTab(tab, btn) {
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.stab').forEach(b => b.classList.remove('active'));
+  document.getElementById('atab-' + tab).classList.add('active');
+  btn.classList.add('active');
+}
+
+function addMatch() {
+  const home = document.getElementById('homeTeam').value.trim();
+  const away = document.getElementById('awayTeam').value.trim();
+  const date = document.getElementById('matchDate').value;
+  const time = document.getElementById('matchTime').value;
+  const round = document.getElementById('matchRound').value.trim();
+  const venue = document.getElementById('matchVenue').value.trim();
+  const status = document.getElementById('matchStatus').value;
+  if (!home || !away) { toast('Enter both team names!'); return; }
+  const ht = teams.find(t => t.name === home);
+  const at = teams.find(t => t.name === away);
+  const m = {
+    id: uid(),
+    home, homeEmoji: ht ? ht.emoji : '⚽',
+    away, awayEmoji: at ? at.emoji : '⚽',
+    homeScore: parseInt(document.getElementById('homeScore').value)||0,
+    awayScore: parseInt(document.getElementById('awayScore').value)||0,
+    date: date || new Date().toISOString().split('T')[0],
+    time: time || '15:00',
+    round, venue, status,
+    minute: parseInt(document.getElementById('matchMinute').value)||null
+  };
+  matches.push(m);
+  renderAll();
+  toast('Match added successfully!');
+  ['homeTeam','awayTeam','matchDate','matchTime','matchRound','matchVenue','matchMinute'].forEach(id => document.getElementById(id).value='');
+}
+
+function populateMatchSelect() {
+  const sel = document.getElementById('selectMatch');
+  const prev = sel.value;
+  sel.innerHTML = '<option value="">-- Choose Match --</option>' +
+    matches.map(m => `<option value="${m.id}">${m.home} vs ${m.away} (${m.date} | ${m.status})</option>`).join('');
+  sel.value = prev;
+  sel.addEventListener('change', function() {
+    const m = matches.find(x => x.id === this.value);
+    if (!m) return;
+    document.getElementById('updHomeScore').value = m.homeScore;
+    document.getElementById('updAwayScore').value = m.awayScore;
+    document.getElementById('updStatus').value = m.status;
+    document.getElementById('updMinute').value = m.minute || '';
+  });
+}
+
+function updateScore() {
+  const id = document.getElementById('selectMatch').value;
+  const m = matches.find(x => x.id === id);
+  if (!m) { toast('Select a match first!'); return; }
+  m.homeScore = parseInt(document.getElementById('updHomeScore').value)||0;
+  m.awayScore = parseInt(document.getElementById('updAwayScore').value)||0;
+  m.status = document.getElementById('updStatus').value;
+  m.minute = parseInt(document.getElementById('updMinute').value)||null;
+  renderAll();
+  toast('Score updated!');
+}
+
+function deleteMatch() {
+  const id = document.getElementById('selectMatch').value;
+  if (!id) { toast('Select a match!'); return; }
+  if (!confirm('Delete this match?')) return;
+  matches = matches.filter(m => m.id !== id);
+  renderAll();
+  toast('Match deleted.');
+}
+
+function addTeam() {
+  const name = document.getElementById('newTeamName').value.trim();
+  const emoji = document.getElementById('newTeamEmoji').value.trim() || '⚽';
+  if (!name) { toast('Enter team name!'); return; }
+  if (teams.find(t => t.name === name)) { toast('Team already exists!'); return; }
+  teams.push({ id: tidUid(), name, emoji });
+  document.getElementById('newTeamName').value = '';
+  document.getElementById('newTeamEmoji').value = '';
+  renderTeamList();
+  toast('Team added!');
+}
+
+function renderTeamList() {
+  const el = document.getElementById('teamListAdmin');
+  if (!el) return;
+  el.innerHTML = `<div style="font-size:12px;color:var(--muted);letter-spacing:1px;margin-bottom:10px;text-transform:uppercase">Registered Teams</div>` +
+    teams.map(t => `
+      <div class="match-list-item">
+        <div class="info"><strong>${t.emoji} ${t.name}</strong></div>
+        <button class="btn btn-red" style="padding:6px 14px;font-size:12px" onclick="removeTeam('${t.id}')">Remove</button>
+      </div>`).join('');
+}
+
+function removeTeam(id) {
+  teams = teams.filter(t => t.id !== id);
+  renderTeamList();
+  toast('Team removed.');
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Init
+renderAll();
+</script>
+</body>
+</html>
